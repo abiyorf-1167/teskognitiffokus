@@ -6,7 +6,7 @@ Aplikasi web interaktif *single-file* (`tes_kognitif_fokus.html`) untuk mengukur
 
 ## 🌐 Live Demo (GitHub Pages)
 
-> **Link Demo:** [`https://bangroy-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html`](https://bangroy-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html)  
+> **Link Demo:** [`https://abiyorf-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html`](https://abiyorf-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html)  
 
 ---
 
@@ -33,7 +33,7 @@ NAMA-REPO/
 └── tes_kognitif_fokus.html    # Aplikasi web utama (single-file)
 ```
 
-*(Tips: Jika Anda ingin demo langsung terbuka di root URL `https://bangroy-1167.github.io/teskognitiffokus/` tanpa mengetik nama file, Anda bisa mengganti nama `tes_kognitif_fokus_30_soal.html` menjadi `index.html`.)*
+*(Tips: Jika Anda ingin demo langsung terbuka di root URL `https://abiyorf-1167.github.io/teskognitiffokus/` tanpa mengetik nama file, Anda bisa mengganti nama `tes_kognitif_fokus_30_soal.html` menjadi `index.html`.)*
 
 ---
 
@@ -53,7 +53,7 @@ NAMA-REPO/
 Cukup *download* atau *clone* repositori ini, lalu klik dua kali file `tes_kognitif_fokus_30_soal.html` untuk membukanya langsung di browser modern (Chrome, Firefox, Edge, Safari) tanpa perlu instalasi *server* tambahan.
 
 ```bash
-git clone https://github.com/bangroy-1167/teskognitiffokus.git
+git clone https://github.com/abiyorf-1167/teskognitiffokus.git
 cd NAMA-REPO
 ```
 
