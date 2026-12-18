@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Performa Kognitif &amp; Fokus (30 Soal)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1b2542;
+      --border: #2a375f;
+      --text: #e8eeff;
+      --muted: #9aa9d1;
+      --accent: #60a5fa;
+      --accent-2: #818cf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --logika: #60a5fa;
+      --atensi: #34d399;
+      --impuls: #f472b6;
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(96, 165, 250, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(244, 114, 182, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(19, 27, 49, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #0b1020;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards & Screens */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.28s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1020;
+      font-weight: 700;
+      padding: 14px 26px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(96, 165, 250, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(96, 165, 250, 0.42);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    /* Intro Screen */
+    .intro-hero {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .intro-hero h2 {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .cat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .cat-box h3 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .cat-box p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .shortcut-hint {
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px dashed rgba(96, 165, 250, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin: 0 2px;
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 3px solid var(--warn);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    /* Quiz Screen */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .badge.logika { color: var(--logika); border-color: rgba(96, 165, 250, 0.4); }
+    .badge.atensi { color: var(--atensi); border-color: rgba(52, 211, 153, 0.4); }
+    .badge.impuls { color: var(--impuls); border-color: rgba(244, 114, 182, 0.4); }
+
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .question-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 18px 12px 24px;
+    }
+
+    .question-prompt {
+      font-size: clamp(1.1rem, 2.4vw, 1.38rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .stimulus-area {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 6px;
+      padding: 18px 20px;
+      background: #0d1428;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 580px;
+      width: 100%;
+    }
+
+    .stimulus-text {
+      font-size: clamp(1.3rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .stimulus-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      letter-spacing: 0.14em;
+      font-weight: 700;
+    }
+
+    .stimulus-canvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      aspect-ratio: 420 / 150;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 84px;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #212e52;
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.96);
+      background: rgba(96, 165, 250, 0.22);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .option-btn {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 84px;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #212e52;
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .option-btn .key-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Results Screen */
+    .result-hero {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .score-big-card {
+      background: linear-gradient(145deg, rgba(96, 165, 250, 0.14), rgba(129, 140, 248, 0.08));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .score-big-card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .score-big-card .value {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 8px 0 4px;
+      letter-spacing: -0.03em;
+    }
+
+    .score-big-card .sub {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .profile-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .profile-card .profile-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--good);
+    }
+
+    .profile-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .breakdown-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .breakdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #0d1428;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    /* History Section */
+    .history-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-tile .k {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-tile .v {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #0d1428;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Details Panel: Definisi 3 Dimensi */
+    .def-panel {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .def-panel summary {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .def-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .def-panel summary::after {
+      content: '▾';
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .def-panel[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .def-panel summary:hover {
+      background: rgba(96, 165, 250, 0.08);
+    }
+
+    .def-content {
+      padding: 4px 16px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .def-item {
+      line-height: 1.45;
+    }
+
+    .def-item strong {
+      font-weight: 700;
+    }
+
+    .def-note {
+      margin-top: 4px;
+      padding: 10px 12px;
+      background: rgba(251, 191, 36, 0.08);
+      border-left: 3px solid var(--warn);
+      border-radius: 8px;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+    }
+
+    /* Profile Badges & Trend */
+    .profile-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .profile-optimal {
+      color: var(--good);
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .profile-deliberate {
+      color: var(--accent);
+      background: rgba(96, 165, 250, 0.12);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .profile-impulsive {
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .profile-fatigue {
+      color: var(--impuls);
+      background: rgba(244, 114, 182, 0.12);
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+
+    .history-legend {
+      background: rgba(96, 165, 250, 0.06);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .trend-text {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--muted);
+      min-width: 140px;
+    }
+
+    .trend-up { color: var(--good); font-weight: 600; }
+    .trend-down { color: var(--bad); font-weight: 600; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 680px) {
+      .category-grid,
+      .result-hero,
+      .history-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+
+      .option-btn {
+        font-size: 1rem;
+        padding: 16px 12px;
+      }
+    }
+
+    /* Optimasi khusus Mobile UX (<= 640px) */
+    @media (max-width: 640px) {
+      body {
+        padding: 12px 10px 108px;
+      }
+
+      .shortcut-hint,
+      .option-btn .key-tag {
+        display: none !important;
+      }
+
+      #screenQuiz {
+        padding-bottom: 18px;
+      }
+
+      .options-grid {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin-top: 0;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+        gap: 12px;
+        background: rgba(11, 16, 32, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        z-index: 50;
+      }
+
+      .option-btn {
+        min-height: 64px;
+        padding: 14px 12px;
+        font-size: 1.05rem;
+        border-radius: 14px;
+      }
+
+      .stimulus-area {
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">KF</div>
+        <div>
+          <h1>Tes Performa Kognitif &amp; Fokus (30 Soal)</h1>
+          <p>Bank 150 Soal Unik &bull; Boolean &bull; Reaction Time</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-outline" id="btnShowHistoryTop" type="button">Lihat Riwayat (<span id="historyCountBadge">0</span>)</button>
+        <button class="btn btn-sm btn-outline hidden" id="btnBackHomeTop" type="button">Beranda</button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Intro -->
+    <section class="card" id="screenIntro">
+      <div class="intro-hero">
+        <h2>Ukur Ketepatan &amp; Kecepatan Respons Kognitif Anda</h2>
+        <p>
+          Setiap sesi mengambil secara acak <strong>30 soal proporsional</strong> dari bank
+          <strong>150 soal unik</strong> dalam bahasa Indonesia. Tidak ada opsi jebakan panjang—cukup jawab dengan cepat dan akurat menggunakan <strong>2 pilihan (Boolean)</strong> sambil sistem mencatat waktu reaksi Anda dalam milidetik.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        <div class="cat-box">
+          <h3><span class="cat-dot" style="background: var(--logika);"></span>Logika &amp; Pola (10)</h3>
+          <p>Deret angka/huruf, silogisme cepat, aritmatika mental, dan verifikasi pernyataan logis.</p>
+        </div>
+        <div class="cat-box">
+          <h3><span class="cat-dot" style="background: var(--atensi);"></span>Atensi &amp; Memori Kerja (10)</h3>
+          <p>Ketelitian karakter/simbol, hitungan huruf, pencocokan pola, serta animasi visual titik di Canvas.</p>
+        </div>
+        <div class="cat-box">
+          <h3><span class="cat-dot" style="background: var(--impuls);"></span>Kontrol Impuls &amp; Persepsi (10)</h3>
+          <p>Stroop Test (warna vs arti kata), arah panah vs teks, dan aturan respons terbalik cepat.</p>
+        </div>
+      </div>
+
+      <div class="shortcut-hint">
+        Tips kecepatan: Gunakan tombol <span class="kbd">←</span> / <span class="kbd">A</span> untuk opsi kiri dan <span class="kbd">→</span> / <span class="kbd">D</span> untuk opsi kanan.
+      </div>
+
+      <div style="text-align: center;">
+        <button class="btn btn-primary" id="btnStartQuiz" type="button">Mulai Tes (30 Soal Acak)</button>
+      </div>
+
+      <details class="def-panel">
+        <summary>Definisi 3 Dimensi yang Diukur &amp; Disclaimer</summary>
+        <div class="def-content">
+          <div class="def-item">
+            <strong style="color: var(--logika);">Logika &amp; Pola (Kapasitas Kognitif):</strong> Mengukur penalaran deduktif, pengenalan pola, dan pemecahan masalah berbasis aturan.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--atensi);">Atensi &amp; Memori Kerja (Fokus):</strong> Mengukur kemampuan mempertahankan fokus pada detail penting, menyaring gangguan (<em>distractor</em>), dan menahan informasi sementara di pikiran.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--impuls);">Kontrol Impuls &amp; Persepsi (Regulasi):</strong> Mengukur kemampuan menahan reaksi spontan yang salah (misal pada <em>Stroop Test</em> / ilusi persepsi) dan tetap memilih jawaban sesuai instruksi sebenarnya.
+          </div>
+          <div class="def-note">
+            <strong>Disclaimer:</strong> Tes ini mengukur performa kognitif &amp; fokus saat sesi berlangsung, <strong>bukan diagnosis medis ADHD maupun skor IQ klinis resmi</strong>. ADHD berkaitan dengan regulasi perhatian/fungsi eksekusi, sedangkan IQ mengukur kapasitas kognitif; keduanya dapat terjadi bersamaan (<em>twice-exceptional</em>).
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Screen 2: Quiz -->
+    <section class="card hidden" id="screenQuiz">
+      <div class="quiz-top">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="question-meta" id="questionCounter">Soal 1 / 30</span>
+          <span class="badge logika" id="categoryBadge">Logika &amp; Pola</span>
+        </div>
+        <div class="timer-pill" id="liveTimer">0.00 dtk</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-prompt" id="questionPrompt">Memuat soal...</div>
+        <div class="stimulus-area hidden" id="stimulusArea"></div>
+      </div>
+
+      <div class="options-grid">
+        <button class="option-btn" id="btnOpt0" type="button">
+          <span id="opt0Text">Benar</span>
+          <span class="key-tag">[ ← / A ]</span>
+        </button>
+        <button class="option-btn" id="btnOpt1" type="button">
+          <span id="opt1Text">Salah</span>
+          <span class="key-tag">[ → / D ]</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Results -->
+    <section class="card hidden" id="screenResult">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 16px;">Hasil Sesi Tes Anda</h2>
+
+      <div class="result-hero">
+        <div class="score-big-card">
+          <span class="label">Skor Total</span>
+          <div class="value" id="resScoreTotal">0 / 30</div>
+          <div class="sub" id="resPercentAndRT">0% &bull; Rata-rata 0 ms</div>
+        </div>
+        <div class="profile-card">
+          <span class="badge" style="width:fit-content; color:var(--accent); border-color:rgba(96,165,250,0.4);">Profil Performa</span>
+          <div class="profile-title" id="resProfileTitle">-</div>
+          <p id="resProfileDesc">-</p>
+        </div>
+      </div>
+
+      <h3 style="font-size: 0.96rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;">Rincian per Dimensi</h3>
+      <div class="breakdown-list" id="breakdownList"></div>
+
+      <details class="def-panel" open>
+        <summary>Definisi 3 Dimensi yang Diukur &amp; Disclaimer</summary>
+        <div class="def-content">
+          <div class="def-item">
+            <strong style="color: var(--logika);">Logika &amp; Pola (Kapasitas Kognitif):</strong> Mengukur penalaran deduktif, pengenalan pola, dan pemecahan masalah berbasis aturan.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--atensi);">Atensi &amp; Memori Kerja (Fokus):</strong> Mengukur kemampuan mempertahankan fokus pada detail penting, menyaring gangguan (<em>distractor</em>), dan menahan informasi sementara di pikiran.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--impuls);">Kontrol Impuls &amp; Persepsi (Regulasi):</strong> Mengukur kemampuan menahan reaksi spontan yang salah (misal pada <em>Stroop Test</em> / ilusi persepsi) dan tetap memilih jawaban sesuai instruksi sebenarnya.
+          </div>
+          <div class="def-note">
+            <strong>Disclaimer:</strong> Tes ini mengukur performa kognitif &amp; fokus saat sesi berlangsung, <strong>bukan diagnosis medis ADHD maupun skor IQ klinis resmi</strong>. Faktor tidur, stres, kelelahan layar, dan kebiasaan menggunakan keyboard sangat memengaruhi skor.
+          </div>
+        </div>
+      </details>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btnRetryQuiz" type="button">Ulangi Tes (30 Soal Acak Baru)</button>
+        <button class="btn" id="btnViewHistoryFromResult" type="button">Lihat Riwayat</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: History -->
+    <section class="card hidden" id="screenHistory">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size: 1.3rem; font-weight: 800;">Riwayat Percobaan (In-Memory)</h2>
+          <p style="font-size: 0.82rem; color: var(--muted);">Tersimpan selama halaman tidak di-refresh. Otomatis reset saat tab dimuat ulang.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnStartFromHistory" type="button">Mulai Tes Baru</button>
+      </div>
+
+      <div class="history-legend">
+        <strong>Panduan Membaca Tabel:</strong> Setiap percobaan berisi <strong>10 soal</strong> per dimensi (total <strong>30 soal</strong>). <strong>Profil</strong> menggabungkan Akurasi (&ge;75% tinggi) &amp; Kecepatan rata-rata (&lt;3.5 dtk cepat). <strong>Tren</strong> membandingkan skor dan kecepatan Anda terhadap percobaan tepat sebelumnya.
+      </div>
+
+      <div class="history-stats">
+        <div class="stat-tile">
+          <div class="k">Total Percobaan</div>
+          <div class="v" id="histTotalTakes">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Rata-rata Skor</div>
+          <div class="v" id="histAvgScore">-</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Rata-rata Reaksi</div>
+          <div class="v" id="histAvgRT">-</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table style="min-width: 740px;">
+          <thead>
+            <tr>
+              <th>Percobaan</th>
+              <th>Skor Total</th>
+              <th>Logika</th>
+              <th>Atensi</th>
+              <th>Impuls</th>
+              <th>Rata-rata Reaksi</th>
+              <th>Profil</th>
+              <th>Tren</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">Belum ada riwayat tes pada sesi ini.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="def-panel">
+        <summary>Definisi 3 Dimensi yang Diukur &amp; Disclaimer</summary>
+        <div class="def-content">
+          <div class="def-item">
+            <strong style="color: var(--logika);">Logika &amp; Pola (Kapasitas Kognitif):</strong> Mengukur penalaran deduktif, pengenalan pola, dan pemecahan masalah berbasis aturan.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--atensi);">Atensi &amp; Memori Kerja (Fokus):</strong> Mengukur kemampuan mempertahankan fokus pada detail penting, menyaring gangguan (<em>distractor</em>), dan menahan informasi sementara di pikiran.
+          </div>
+          <div class="def-item">
+            <strong style="color: var(--impuls);">Kontrol Impuls &amp; Persepsi (Regulasi):</strong> Mengukur kemampuan menahan reaksi spontan yang salah (misal pada <em>Stroop Test</em> / ilusi persepsi) dan tetap memilih jawaban sesuai instruksi sebenarnya.
+          </div>
+          <div class="def-note">
+            <strong>Disclaimer:</strong> Tes ini mengukur performa kognitif &amp; fokus saat sesi berlangsung, <strong>bukan diagnosis medis ADHD maupun skor IQ klinis resmi</strong>.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      Bank soal terdiri dari 150 item unik (50 Logika, 50 Atensi, 50 Impuls) &bull; Berjalan 100% lokal di browser.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================
+     * 1. UTILITAS & KONFIGURASI
+     * =========================================================
+     */
+    const CATEGORY_META = {
+      logika: { label: 'Logika & Pola', color: 'var(--logika)' },
+      atensi: { label: 'Atensi & Memori Kerja', color: 'var(--atensi)' },
+      impuls: { label: 'Kontrol Impuls & Persepsi', color: 'var(--impuls)' }
+    };
+
+    // In-memory history array (tanpa localStorage/sessionStorage)
+    const testHistory = [];
+
+    // State sesi aktif
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let sessionResponses = [];
+    let questionStartTime = 0;
+    let timerIntervalId = null;
+    let canvasAnimId = null;
+    let quizActive = false;
+
+    /**
+     * Fisher-Yates shuffle agar pengacakan benar-benar merata
+     */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * =========================================================
+     * 2. BANK SOAL 150 SOAL UNIK (50 PER KATEGORI)
+     * =========================================================
+     */
+    function buildQuestionBank() {
+      const logika = [];
+      const atensi = [];
+      const impuls = [];
+
+      // --- A. KATEGORI LOGIKA & POLA (50 Soal) ---
+      const staticLogika = [
+        { prompt: 'Semua kucing adalah mamalia. Semua mamalia bernapas dengan paru-paru. Maka semua kucing bernapas dengan paru-paru.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Jika hari hujan, jalanan basah. Jalanan sekarang basah. Pasti sekarang sedang hujan.', options: ['Benar', 'Salah'], answer: 1 },
+        { prompt: 'Dalam sebuah kotak ada 10 bola. Semua kecuali 4 bola berwarna merah. Berapa bola merah yang tersisa?', options: ['6', '4'], answer: 0 },
+        { prompt: 'Andi lebih tinggi dari Budi. Budi lebih tinggi dari Cici. Apakah Cici lebih tinggi dari Andi?', options: ['Ya', 'Tidak'], answer: 1 },
+        { prompt: 'Sebuah buku lebih mahal daripada pena. Pensil lebih murah daripada pena. Mana yang paling mahal?', options: ['Buku', 'Pensil'], answer: 0 },
+        { prompt: 'Tidak ada ikan yang bisa terbang. Paus adalah ikan. (Secara logika biologis, apakah premis kedua benar?)', options: ['Benar', 'Salah'], answer: 1 },
+        { prompt: 'Lanjutkan deret: 2, 4, 8, 16, ...', options: ['32', '24'], answer: 0 },
+        { prompt: 'Lanjutkan deret: 3, 6, 9, 12, ...', options: ['16', '15'], answer: 1 },
+        { prompt: 'Lanjutkan deret: 1, 1, 2, 3, 5, 8, ...', options: ['13', '12'], answer: 0 },
+        { prompt: 'Lanjutkan deret huruf: A, C, E, G, ...', options: ['H', 'I'], answer: 1 },
+        { prompt: 'Lanjutkan deret huruf: Z, X, V, T, ...', options: ['R', 'S'], answer: 0 },
+        { prompt: 'Analogi: Tangan : Jari = Kaki : ...', options: ['Sepatu', 'Jari kaki'], answer: 1 },
+        { prompt: 'Analogi: Panas : Api = Dingin : ...', options: ['Es', 'Air'], answer: 0 },
+        { prompt: 'Analogi: Dokter : Rumah Sakit = Guru : ...', options: ['Buku', 'Sekolah'], answer: 1 },
+        { prompt: 'Jika kemarin adalah hari Rabu, maka lusa adalah hari ...', options: ['Sabtu', 'Jumat'], answer: 0 },
+        { prompt: 'Bulan Februari pada tahun kabisat memiliki 29 hari.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Hasil dari 15 + 27 - 12 adalah 30.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Hasil dari 8 × 7 lebih besar daripada 6 × 9.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Sebuah jam menunjukkan pukul 03:00. Sudut terkecil antara jarum jam dan menit adalah 90°.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Bilangan 21 adalah bilangan prima.', options: ['Benar', 'Salah'], answer: 1 },
+        { prompt: 'Bilangan 2 adalah satu-satunya bilangan prima genap.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Jika 3x = 24, maka nilai x adalah ...', options: ['8', '6'], answer: 0 },
+        { prompt: 'Mana yang lebih besar: 1/2 dari 80 atau 1/4 dari 140?', options: ['1/2 dari 80', '1/4 dari 140'], answer: 0 },
+        { prompt: 'Jika semua A adalah B, dan sebagian B adalah C, maka pasti semua A adalah C.', options: ['Benar', 'Salah'], answer: 1 },
+        { prompt: 'Urutan abjad ke-5 adalah huruf ...', options: ['D', 'E'], answer: 1 },
+        { prompt: 'Jumlah sudut dalam sebuah segitiga selalu 180°.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Jika sebuah kue dibagi rata untuk 4 orang, masing-masing mendapat 25%.', options: ['Benar', 'Salah'], answer: 0 },
+        { prompt: 'Sebuah persegi memiliki sisi 5 cm. Luasnya adalah 20 cm².', options: ['Benar', 'Salah'], answer: 1 },
+        { prompt: 'Ayah Budi punya 3 anak: Adi, Ani, dan ...', options: ['Budi', 'Ali'], answer: 0 },
+        { prompt: 'Mana yang berbeda: Apel, Jeruk, Wortel, Mangga?', options: ['Wortel', 'Apel'], answer: 0 }
+      ];
+      staticLogika.forEach((q, idx) => logika.push({ id: `L${idx + 1}`, category: 'logika', ...q }));
+
+      // 20 soal logika parametrik (deret & aritmatika mental cepat)
+      for (let i = 0; i < 10; i++) {
+        const start = 3 + i * 2;
+        const step = 4 + (i % 5);
+        const seq = [start, start + step, start + step * 2, start + step * 3];
+        const correct = start + step * 4;
+        const wrong = correct + (i % 2 === 0 ? 2 : -3);
+        const optLeft = i % 2 === 0 ? String(correct) : String(wrong);
+        const optRight = i % 2 === 0 ? String(wrong) : String(correct);
+        logika.push({
+          id: `L${31 + i}`,
+          category: 'logika',
+          prompt: 'Tentukan angka berikutnya pada deret ini:',
+          stimulus: `${seq.join(', ')}, ?`,
+          stimulusType: 'mono',
+          options: [optLeft, optRight],
+          answer: i % 2 === 0 ? 0 : 1
+        });
+      }
+      for (let i = 0; i < 10; i++) {
+        const a = 12 + i * 3;
+        const b = 7 + (i % 4) * 2;
+        const isTrue = i % 2 === 0;
+        const shown = isTrue ? a * 2 - b : a * 2 - b + 3;
+        logika.push({
+          id: `L${41 + i}`,
+          category: 'logika',
+          prompt: 'Benar atau salah hasil hitungan mental berikut?',
+          stimulus: `(${a} × 2) - ${b} = ${shown}`,
+          stimulusType: 'mono',
+          options: ['Benar', 'Salah'],
+          answer: isTrue ? 0 : 1
+        });
+      }
+
+      // --- B. KATEGORI ATENSI & MEMORI KERJA (50 Soal) ---
+      const pairStrings = [
+        ['AB7K9P', 'AB7K9P', 0], ['MN4Q2X', 'MN4O2X', 1], ['738291', '738291', 0], ['561942', '561492', 1],
+        ['KQPLRT', 'KQPLRT', 0], ['ZXCVBN', 'ZXCVBM', 1], ['900807', '900807', 0], ['445566', '445656', 1],
+        ['B8D0G6', 'B8D0G6', 0], ['S5Z2I1', 'S5Z2L1', 1], ['HJKL89', 'HJKL89', 0], ['QWERTY', 'QWRETY', 1],
+        ['120340', '120304', 1], ['FGHJKL', 'FGHJKL', 0], ['POIUYT', 'POIUYT', 0], ['987654', '987564', 1],
+        ['ASDFGH', 'ASDFGH', 0], ['334455', '334455', 0], ['W2E3R4', 'W2E3R5', 1], ['PLMKO9', 'PLMKO9', 0]
+      ];
+      pairStrings.forEach(([a, b, ans], idx) => {
+        atensi.push({
+          id: `A${idx + 1}`,
+          category: 'atensi',
+          prompt: 'Apakah kedua kode karakter ini SAMA persis?',
+          stimulus: `${a}   |   ${b}`,
+          stimulusType: 'mono',
+          options: ['Sama', 'Beda'],
+          answer: ans
+        });
+      });
+
+      const countLetters = [
+        { word: 'MATEMATIKA', target: 'A', correct: 3, opts: ['3', '2'], ans: 0 },
+        { word: 'PERPUSTAKAAN', target: 'A', correct: 3, opts: ['2', '3'], ans: 1 },
+        { word: 'KOMUNIKASI', target: 'K', correct: 2, opts: ['2', '3'], ans: 0 },
+        { word: 'KONSENTRASI', target: 'N', correct: 2, opts: ['3', '2'], ans: 1 },
+        { word: 'INFORMATIKA', target: 'I', correct: 2, opts: ['2', '1'], ans: 0 },
+        { word: 'INDONESIA', target: 'N', correct: 2, opts: ['1', '2'], ans: 1 },
+        { word: 'PENGEMBANGAN', target: 'E', correct: 2, opts: ['2', '3'], ans: 0 },
+        { word: 'MEMORI', target: 'M', correct: 2, opts: ['1', '2'], ans: 1 },
+        { word: 'PSIKOLOGI', target: 'O', correct: 2, opts: ['2', '3'], ans: 0 },
+        { word: 'KARAKTERISTIK', target: 'K', correct: 2, opts: ['3', '2'], ans: 1 }
+      ];
+      countLetters.forEach((item, idx) => {
+        atensi.push({
+          id: `A${21 + idx}`,
+          category: 'atensi',
+          prompt: `Berapa jumlah huruf "${item.target}" pada kata di bawah ini?`,
+          stimulus: item.word,
+          stimulusType: 'mono',
+          options: item.opts,
+          answer: item.ans
+        });
+      });
+
+      const reverseChecks = [
+        ['4829', '9284', 0], ['7153', '3517', 0], ['6024', '4260', 1], ['9381', '1839', 0],
+        ['2578', '8752', 0], ['1496', '6914', 1], ['3605', '5063', 0], ['8247', '7428', 0],
+        ['5912', '2159', 1], ['4730', '0374', 0]
+      ];
+      reverseChecks.forEach(([a, b, ans], idx) => {
+        atensi.push({
+          id: `A${31 + idx}`,
+          category: 'atensi',
+          prompt: 'Apakah kode kedua adalah kebalikan persis dari kode pertama?',
+          stimulus: `${a}  →  ${b}`,
+          stimulusType: 'mono',
+          options: ['Ya', 'Tidak'],
+          answer: ans
+        });
+      });
+
+      // 10 soal animasi Canvas ringan (jumlah titik / arah gerak / objek target)
+      for (let i = 0; i < 10; i++) {
+        const dotCount = 5 + (i % 4); // 5,6,7,8
+        const altCount = dotCount + (i % 2 === 0 ? 1 : -1);
+        const correctLeft = i % 2 === 0;
+        atensi.push({
+          id: `A${41 + i}`,
+          category: 'atensi',
+          prompt: 'Hitung jumlah titik BERWARNA TERANG yang bergerak pada kotak ini:',
+          stimulusType: 'canvas_dots',
+          canvasConfig: {
+            targetCount: dotCount,
+            distractorCount: 4 + (i % 3),
+            targetColor: '#34d399',
+            distractorColor: '#3b4f7d'
+          },
+          options: correctLeft ? [`${dotCount} titik`, `${altCount} titik`] : [`${altCount} titik`, `${dotCount} titik`],
+          answer: correctLeft ? 0 : 1
+        });
+      }
+
+      // --- C. KATEGORI KONTROL IMPULS & PERSEPSI (50 Soal) ---
+      const colorMap = [
+        { name: 'MERAH', hex: '#f87171' },
+        { name: 'BIRU', hex: '#60a5fa' },
+        { name: 'HIJAU', hex: '#34d399' },
+        { name: 'KUNING', hex: '#fbbf24' },
+        { name: 'UNGU', hex: '#c084fc' }
+      ];
+
+      // 20 soal Stroop Test (pilih warna tinta, abaikan arti kata)
+      for (let i = 0; i < 20; i++) {
+        const wordColor = colorMap[i % colorMap.length];
+        const inkColor = colorMap[(i + 1 + (i % 3)) % colorMap.length]; // selalu inkongruen agar melatih kontrol impuls
+        const correctLeft = i % 2 === 0;
+        impuls.push({
+          id: `I${i + 1}`,
+          category: 'impuls',
+          prompt: 'Pilih WARNA TINTA teks (abaikan arti katanya!):',
+          stimulus: wordColor.name,
+          stimulusColor: inkColor.hex,
+          stimulusType: 'text',
+          options: correctLeft ? [inkColor.name, wordColor.name] : [wordColor.name, inkColor.name],
+          answer: correctLeft ? 0 : 1
+        });
+      }
+
+      // 10 soal Stroop Kecocokan (apakah warna tinta == arti kata?)
+      for (let i = 0; i < 10; i++) {
+        const isMatch = i % 2 === 0;
+        const wordColor = colorMap[i % colorMap.length];
+        const inkColor = isMatch ? wordColor : colorMap[(i + 2) % colorMap.length];
+        impuls.push({
+          id: `I${21 + i}`,
+          category: 'impuls',
+          prompt: 'Apakah ARTI KATA sesuai dengan WARNA TINTANYA?',
+          stimulus: wordColor.name,
+          stimulusColor: inkColor.hex,
+          stimulusType: 'text',
+          options: ['Sesuai', 'Tidak'],
+          answer: isMatch ? 0 : 1
+        });
+      }
+
+      // 10 soal Arah Panah vs Teks Arah (ikuti arah panah / simbol, abaikan teks)
+      const arrows = [
+        { symbol: '⬅️', text: 'KANAN', ansLabel: 'Kiri', wrongLabel: 'Kanan', ans: 0 },
+        { symbol: '➡️', text: 'KIRI', ansLabel: 'Kanan', wrongLabel: 'Kiri', ans: 1 },
+        { symbol: '⬅️', text: 'KIRI', ansLabel: 'Kiri', wrongLabel: 'Kanan', ans: 0 },
+        { symbol: '➡️', text: 'KANAN', ansLabel: 'Kanan', wrongLabel: 'Kiri', ans: 1 },
+        { symbol: '⬆️', text: 'BAWAH', ansLabel: 'Atas', wrongLabel: 'Bawah', ans: 0 },
+        { symbol: '⬇️', text: 'ATAS', ansLabel: 'Bawah', wrongLabel: 'Atas', ans: 1 },
+        { symbol: '⬅️', text: 'KANAN', ansLabel: 'Kiri', wrongLabel: 'Kanan', ans: 0 },
+        { symbol: '➡️', text: 'KIRI', ansLabel: 'Kanan', wrongLabel: 'Kiri', ans: 1 },
+        { symbol: '⬆️', text: 'BAWAH', ansLabel: 'Atas', wrongLabel: 'Bawah', ans: 0 },
+        { symbol: '⬇️', text: 'ATAS', ansLabel: 'Bawah', wrongLabel: 'Atas', ans: 1 }
+      ];
+      arrows.forEach((item, idx) => {
+        impuls.push({
+          id: `I${31 + idx}`,
+          category: 'impuls',
+          prompt: 'Ikuti ARAH SIMBOL PANAH (abaikan tulisan!):',
+          stimulus: `${item.symbol}   ${item.text}`,
+          stimulusType: 'text',
+          options: item.ans === 0 ? [item.ansLabel, item.wrongLabel] : [item.wrongLabel, item.ansLabel],
+          answer: item.ans
+        });
+      });
+
+      // 10 soal Aturan Terbalik / Go-NoGo sederhana
+      const goNoGo = [
+        { prompt: 'ATURAN TERBALIK: Jika angka GENAP, pilih "Ganjil". Jika angka GANJIL, pilih "Genap".', stim: '24', opts: ['Genap', 'Ganjil'], ans: 1 },
+        { prompt: 'ATURAN TERBALIK: Jika angka GENAP, pilih "Ganjil". Jika angka GANJIL, pilih "Genap".', stim: '17', opts: ['Genap', 'Ganjil'], ans: 0 },
+        { prompt: 'ATURAN TERBALIK: Jika hewan BERKAKI 4, pilih "Tidak". Jika tidak, pilih "Ya".', stim: 'KUCING', opts: ['Ya', 'Tidak'], ans: 1 },
+        { prompt: 'ATURAN TERBALIK: Jika hewan BERKAKI 4, pilih "Tidak". Jika tidak, pilih "Ya".', stim: 'AYAM', opts: ['Ya', 'Tidak'], ans: 0 },
+        { prompt: 'Perhatikan ukuran: mana kata yang secara NILAI lebih BESAR?', stim: 'DUA   vs   SEPULUH', opts: ['Dua', 'Sepuluh'], ans: 1 },
+        { prompt: 'ATURAN TERBALIK: Pilih tombol yang bertuliskan "SALAH" jika pernyataan ini BENAR.', stim: '10 + 5 = 15', opts: ['Benar', 'Salah'], ans: 1 },
+        { prompt: 'ATURAN TERBALIK: Pilih tombol "BENAR" jika pernyataan ini SALAH.', stim: '8 × 2 = 20', opts: ['Benar', 'Salah'], ans: 0 },
+        { prompt: 'Pilih kata yang TIDAK berawalan huruf vokal:', stim: 'APEL   |   MEJA', opts: ['Apel', 'Meja'], ans: 1 },
+        { prompt: 'Jangan klik tombol "YA" jika di kotak tertulis warna MERAH.', stim: 'MERAH', opts: ['Ya', 'Tidak'], ans: 1 },
+        { prompt: 'Klik tombol "YA" hanya jika jumlah simbol ★ berjumlah GANJIL.', stim: '★ ★ ★', opts: ['Ya', 'Tidak'], ans: 0 }
+      ];
+      goNoGo.forEach((item, idx) => {
+        impuls.push({
+          id: `I${41 + idx}`,
+          category: 'impuls',
+          prompt: item.prompt,
+          stimulus: item.stim,
+          stimulusType: 'text',
+          options: item.opts,
+          answer: item.ans
+        });
+      });
+
+      return { logika, atensi, impuls };
+    }
+
+    const QUESTION_BANK = buildQuestionBank();
+
+    /**
+     * =========================================================
+     * 3. REFERENSI DOM
+     * =========================================================
+     */
+    const screens = {
+      intro: document.getElementById('screenIntro'),
+      quiz: document.getElementById('screenQuiz'),
+      result: document.getElementById('screenResult'),
+      history: document.getElementById('screenHistory')
+    };
+
+    const el = {
+      historyCountBadge: document.getElementById('historyCountBadge'),
+      btnShowHistoryTop: document.getElementById('btnShowHistoryTop'),
+      btnBackHomeTop: document.getElementById('btnBackHomeTop'),
+      btnStartQuiz: document.getElementById('btnStartQuiz'),
+      btnRetryQuiz: document.getElementById('btnRetryQuiz'),
+      btnViewHistoryFromResult: document.getElementById('btnViewHistoryFromResult'),
+      btnStartFromHistory: document.getElementById('btnStartFromHistory'),
+      questionCounter: document.getElementById('questionCounter'),
+      categoryBadge: document.getElementById('categoryBadge'),
+      liveTimer: document.getElementById('liveTimer'),
+      progressBar: document.getElementById('progressBar'),
+      questionPrompt: document.getElementById('questionPrompt'),
+      stimulusArea: document.getElementById('stimulusArea'),
+      btnOpt0: document.getElementById('btnOpt0'),
+      btnOpt1: document.getElementById('btnOpt1'),
+      opt0Text: document.getElementById('opt0Text'),
+      opt1Text: document.getElementById('opt1Text'),
+      resScoreTotal: document.getElementById('resScoreTotal'),
+      resPercentAndRT: document.getElementById('resPercentAndRT'),
+      resProfileTitle: document.getElementById('resProfileTitle'),
+      resProfileDesc: document.getElementById('resProfileDesc'),
+      breakdownList: document.getElementById('breakdownList'),
+      histTotalTakes: document.getElementById('histTotalTakes'),
+      histAvgScore: document.getElementById('histAvgScore'),
+      histAvgRT: document.getElementById('histAvgRT'),
+      historyTableBody: document.getElementById('historyTableBody')
+    };
+
+    function showScreen(name) {
+      stopTimersAndCanvas();
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+
+      if (name === 'intro') {
+        el.btnBackHomeTop.classList.add('hidden');
+      } else {
+        el.btnBackHomeTop.classList.remove('hidden');
+      }
+    }
+
+    function stopTimersAndCanvas() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      if (canvasAnimId) {
+        cancelAnimationFrame(canvasAnimId);
+        canvasAnimId = null;
+      }
+    }
+
+    /**
+     * =========================================================
+     * 4. LOGIKA SESI TES (30 SOAL PROPORSIONAL)
+     * =========================================================
+     */
+    function startQuiz() {
+      const pickLogika = shuffleArray(QUESTION_BANK.logika).slice(0, 10);
+      const pickAtensi = shuffleArray(QUESTION_BANK.atensi).slice(0, 10);
+      const pickImpuls = shuffleArray(QUESTION_BANK.impuls).slice(0, 10);
+
+      sessionQuestions = shuffleArray([...pickLogika, ...pickAtensi, ...pickImpuls]);
+      currentIndex = 0;
+      sessionResponses = [];
+      quizActive = true;
+
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      stopTimersAndCanvas();
+      const q = sessionQuestions[currentIndex];
+      const meta = CATEGORY_META[q.category];
+
+      el.questionCounter.textContent = `Soal ${currentIndex + 1} / ${sessionQuestions.length}`;
+      el.categoryBadge.textContent = meta.label;
+      el.categoryBadge.className = `badge ${q.category}`;
+      el.progressBar.style.width = `${(currentIndex / sessionQuestions.length) * 100}%`;
+      el.questionPrompt.textContent = q.prompt;
+
+      // Render stimulus
+      el.stimulusArea.innerHTML = '';
+      if (q.stimulusType === 'canvas_dots') {
+        el.stimulusArea.classList.remove('hidden');
+        const canvas = document.createElement('canvas');
+        canvas.width = 420;
+        canvas.height = 150;
+        canvas.className = 'stimulus-canvas';
+        el.stimulusArea.appendChild(canvas);
+        startDotsAnimation(canvas, q.canvasConfig);
+      } else if (q.stimulus) {
+        el.stimulusArea.classList.remove('hidden');
+        const span = document.createElement('span');
+        span.className = q.stimulusType === 'mono' ? 'stimulus-mono' : 'stimulus-text';
+        span.textContent = q.stimulus;
+        if (q.stimulusColor) {
+          span.style.color = q.stimulusColor;
+        }
+        el.stimulusArea.appendChild(span);
+      } else {
+        el.stimulusArea.classList.add('hidden');
+      }
+
+      // Render options
+      el.opt0Text.textContent = q.options[0];
+      el.opt1Text.textContent = q.options[1];
+
+      // Mulai timer reaksi
+      questionStartTime = performance.now();
+      el.liveTimer.textContent = '0.00 dtk';
+      timerIntervalId = setInterval(() => {
+        const elapsed = (performance.now() - questionStartTime) / 1000;
+        el.liveTimer.textContent = `${elapsed.toFixed(2)} dtk`;
+      }, 40);
+    }
+
+    function startDotsAnimation(canvas, config) {
+      const ctx = canvas.getContext('2d');
+      const dots = [];
+
+      const createDot = (isTarget) => ({
+        x: 20 + Math.random() * (canvas.width - 40),
+        y: 20 + Math.random() * (canvas.height - 40),
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4,
+        r: isTarget ? 8 : 6,
+        color: isTarget ? config.targetColor : config.distractorColor,
+        isTarget
+      });
+
+      for (let i = 0; i < config.distractorCount; i++) dots.push(createDot(false));
+      for (let i = 0; i < config.targetCount; i++) dots.push(createDot(true));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Gambar latar kotak halus
+        ctx.fillStyle = '#090f20';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (const d of dots) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < d.r + 4 || d.x > canvas.width - d.r - 4) d.vx *= -1;
+          if (d.y < d.r + 4 || d.y > canvas.height - d.r - 4) d.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = d.color;
+          ctx.fill();
+        }
+        canvasAnimId = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    function submitAnswer(chosenIndex) {
+      if (!quizActive) return;
+      const rtMs = Math.round(performance.now() - questionStartTime);
+      const q = sessionQuestions[currentIndex];
+      const isCorrect = chosenIndex === q.answer;
+
+      sessionResponses.push({
+        category: q.category,
+        isCorrect,
+        rtMs
+      });
+
+      currentIndex++;
+      if (currentIndex >= sessionQuestions.length) {
+        quizActive = false;
+        finishQuiz();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    /**
+     * =========================================================
+     * 5. HASIL, INTERPRETASI & RIWAYAT (IN-MEMORY)
+     * =========================================================
+     */
+    function getPerformanceProfile(pct, avgRT) {
+      const avgSec = avgRT / 1000;
+      if (pct >= 75 && avgSec < 3.5) {
+        return {
+          title: 'Cepat & Akurat (Optimal)',
+          shortLabel: 'Cepat & Akurat',
+          badgeClass: 'profile-optimal',
+          color: 'var(--good)',
+          desc: 'Anda mampu memproses pola, menjaga fokus, sekaligus menahan impuls secara efisien dalam waktu singkat.'
+        };
+      }
+      if (pct >= 75 && avgSec >= 3.5) {
+        return {
+          title: 'Akurat & Terukur (Hati-hati)',
+          shortLabel: 'Akurat & Terukur',
+          badgeClass: 'profile-deliberate',
+          color: 'var(--accent)',
+          desc: 'Ketepatan Anda tinggi karena mengutamakan ketelitian sebelum menekan jawaban. Anda dapat melatih kecepatan secara bertahap tanpa mengorbankan akurasi.'
+        };
+      }
+      if (pct < 75 && avgSec < 2.5) {
+        return {
+          title: 'Impulsif / Terburu-buru',
+          shortLabel: 'Impulsif',
+          badgeClass: 'profile-impulsive',
+          color: 'var(--warn)',
+          desc: 'Respons Anda sangat cepat, tetapi beberapa kesalahan terjadi akibat terburu-buru. Cobalah memberi jeda sejenak untuk memverifikasi instruksi.'
+        };
+      }
+      return {
+        title: 'Perlu Fokus / Kelelahan',
+        shortLabel: 'Perlu Fokus',
+        badgeClass: 'profile-fatigue',
+        color: 'var(--impuls)',
+        desc: 'Akurasi dan tempo sedang kurang optimal—bisa dipengaruhi kelelahan atau distraksi. Coba ulangi tes dalam kondisi lebih rileks dan tenang.'
+      };
+    }
+
+    function finishQuiz() {
+      stopTimersAndCanvas();
+      el.progressBar.style.width = '100%';
+
+      const totalCorrect = sessionResponses.filter(r => r.isCorrect).length;
+      const totalRT = sessionResponses.reduce((sum, r) => sum + r.rtMs, 0);
+      const avgRT = Math.round(totalRT / sessionResponses.length);
+      const pct = Math.round((totalCorrect / sessionResponses.length) * 100);
+
+      const calcCat = (cat) => {
+        const items = sessionResponses.filter(r => r.category === cat);
+        const correct = items.filter(r => r.isCorrect).length;
+        const avgCatRT = Math.round(items.reduce((s, r) => s + r.rtMs, 0) / items.length);
+        return { correct, total: items.length, avgRT: avgCatRT };
+      };
+
+      const breakdown = {
+        logika: calcCat('logika'),
+        atensi: calcCat('atensi'),
+        impuls: calcCat('impuls')
+      };
+
+      const profile = getPerformanceProfile(pct, avgRT);
+
+      // Simpan ke riwayat in-memory
+      testHistory.push({
+        attempt: testHistory.length + 1,
+        score: totalCorrect,
+        total: sessionResponses.length,
+        pct,
+        avgRT,
+        breakdown,
+        profile
+      });
+      updateHistoryBadge();
+
+      // Render layar hasil
+      el.resScoreTotal.textContent = `${totalCorrect} / ${sessionResponses.length}`;
+      el.resPercentAndRT.textContent = `${pct}% Akurat  •  Rata-rata ${(avgRT / 1000).toFixed(2)} dtk (${avgRT} ms)`;
+
+      el.resProfileTitle.textContent = profile.title;
+      el.resProfileTitle.style.color = profile.color;
+      el.resProfileDesc.textContent = profile.desc;
+
+      // Render progress bar per kategori
+      el.breakdownList.innerHTML = '';
+      ['logika', 'atensi', 'impuls'].forEach(cat => {
+        const data = breakdown[cat];
+        const meta = CATEGORY_META[cat];
+        const barPct = Math.round((data.correct / data.total) * 100);
+        const item = document.createElement('div');
+        item.className = 'breakdown-item';
+        item.innerHTML = `
+          <div class="breakdown-header">
+            <span style="color:${meta.color};">${meta.label}</span>
+            <span>${data.correct}/${data.total} (${barPct}%) &bull; <span style="color:var(--muted); font-weight:500;">${(data.avgRT / 1000).toFixed(2)} dtk</span></span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${barPct}%; background:${meta.color};"></div>
+          </div>
+        `;
+        el.breakdownList.appendChild(item);
+      });
+
+      showScreen('result');
+    }
+
+    function updateHistoryBadge() {
+      el.historyCountBadge.textContent = testHistory.length;
+    }
+
+    function formatTrend(current, previous) {
+      if (!previous) {
+        return '<span class="trend-text">Pertama</span>';
+      }
+
+      const scoreDiff = current.score - previous.score;
+      const rtDiffSec = (current.avgRT - previous.avgRT) / 1000;
+
+      let scoreText = 'Skor tetap';
+      let scoreClass = '';
+      if (scoreDiff > 0) {
+        scoreText = `+${scoreDiff} poin`;
+        scoreClass = 'trend-up';
+      } else if (scoreDiff < 0) {
+        scoreText = `${scoreDiff} poin`;
+        scoreClass = 'trend-down';
+      }
+
+      let rtText = 'tempo sama';
+      let rtClass = '';
+      if (rtDiffSec <= -0.05) {
+        rtText = `${rtDiffSec.toFixed(2)} dtk lebih cepat`;
+        rtClass = 'trend-up';
+      } else if (rtDiffSec >= 0.05) {
+        rtText = `+${rtDiffSec.toFixed(2)} dtk lebih lambat`;
+        rtClass = 'trend-down';
+      }
+
+      return `<div class="trend-text"><span class="${scoreClass}">${scoreText}</span>, <span class="${rtClass}">${rtText}</span></div>`;
+    }
+
+    function renderHistoryScreen() {
+      const count = testHistory.length;
+      el.histTotalTakes.textContent = count;
+
+      if (count === 0) {
+        el.histAvgScore.textContent = '-';
+        el.histAvgRT.textContent = '-';
+        el.historyTableBody.innerHTML = '<tr><td colspan="8" class="empty-state">Belum ada riwayat tes pada sesi ini.</td></tr>';
+      } else {
+        const avgScore = testHistory.reduce((s, h) => s + h.score, 0) / count;
+        const avgRT = testHistory.reduce((s, h) => s + h.avgRT, 0) / count;
+        el.histAvgScore.textContent = `${avgScore.toFixed(1)} / 30`;
+        el.histAvgRT.textContent = `${(avgRT / 1000).toFixed(2)} dtk`;
+
+        el.historyTableBody.innerHTML = testHistory.slice().reverse().map(h => {
+          const prev = testHistory.find(item => item.attempt === h.attempt - 1);
+          const profile = h.profile || getPerformanceProfile(h.pct, h.avgRT);
+          return `
+            <tr>
+              <td><strong>#${h.attempt}</strong></td>
+              <td><strong>${h.score}/${h.total}</strong> (${h.pct}%)</td>
+              <td style="color:var(--logika);">${h.breakdown.logika.correct}/10</td>
+              <td style="color:var(--atensi);">${h.breakdown.atensi.correct}/10</td>
+              <td style="color:var(--impuls);">${h.breakdown.impuls.correct}/10</td>
+              <td>${(h.avgRT / 1000).toFixed(2)} dtk (${h.avgRT} ms)</td>
+              <td><span class="profile-badge ${profile.badgeClass}" title="${profile.title}">${profile.shortLabel}</span></td>
+              <td>${formatTrend(h, prev)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      showScreen('history');
+    }
+
+    /**
+     * =========================================================
+     * 6. EVENT LISTENERS & KEYBOARD SHORTCUT
+     * =========================================================
+     */
+    el.btnStartQuiz.addEventListener('click', startQuiz);
+    el.btnRetryQuiz.addEventListener('click', startQuiz);
+    el.btnStartFromHistory.addEventListener('click', startQuiz);
+    el.btnShowHistoryTop.addEventListener('click', renderHistoryScreen);
+    el.btnViewHistoryFromResult.addEventListener('click', renderHistoryScreen);
+    el.btnBackHomeTop.addEventListener('click', () => {
+      quizActive = false;
+      showScreen('intro');
+    });
+
+    el.btnOpt0.addEventListener('click', () => submitAnswer(0));
+    el.btnOpt1.addEventListener('click', () => submitAnswer(1));
+
+    window.addEventListener('keydown', (e) => {
+      if (!quizActive) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        submitAnswer(0);
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        submitAnswer(1);
+      }
+    });
+  </script>
+</body>
+</html>
