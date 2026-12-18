@@ -6,7 +6,7 @@ Aplikasi web interaktif *single-file* (`tes_kognitif_fokus.html`) untuk mengukur
 
 ## 🌐 Live Demo (GitHub Pages)
 
-> **Link Demo:** [`https://abiyorf-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html`](https://abiyorf-1167.github.io/teskognitiffokus/tes_kognitif_fokus_30_soal.html)  
+> **Link Demo:** [`https://abiyorf-1167.github.io/teskognitiffokus/tes_performa_kognitif_fokus_30_soal.html`](https://abiyorf-1167.github.io/teskognitiffokus/tes_performa_kognitif_fokus_30_soal.html)  
 
 ---
 
